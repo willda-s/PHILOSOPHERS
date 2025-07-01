@@ -46,6 +46,7 @@ re: fclean all
 banner:
 	@clear
 	@echo "$(PURPLE_DARK)▐▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▌$(RESET)"
+	@echo "$(PURPLE_DARK)▐   *   *    *  *     *   *    *   *     *    *      * ▌$(RESET)"
 	@echo "$(PURPLE_DARK)▐  *   *  $(PURPLE_LIGHT)██▓███   ██░ ██  ██▓ ██▓   * ▒█████  *    *$(PURPLE_DARK)  ▌$(RESET)"
 	@echo "$(PURPLE_DARK)▐  *      $(PURPLE_LIGHT)▓██░  ██▒▓██░ ██▒▓██▒▓██▒ *  ▒██▒  ██▒ *   $(PURPLE_DARK)* ▌$(RESET)"
 	@echo "$(PURPLE_DARK)▐     *   $(PURPLE_LIGHT)▓██░ ██▓▒▒██▀▀██░▒██▒▒██░    ▒██░  ██▒  *  $(PURPLE_DARK)  ▌$(RESET)"
