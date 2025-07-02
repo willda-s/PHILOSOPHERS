@@ -1,33 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   philosophers.h                                     :+:      :+:    :+:   */
+/*   ft_time.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/30 18:27:42 by willda-s          #+#    #+#             */
-/*   Updated: 2025/06/30 21:15:32 by willda-s         ###   ########.fr       */
+/*   Created: 2025/07/02 17:05:29 by willda-s          #+#    #+#             */
+/*   Updated: 2025/07/02 19:13:54 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdbool.h>
+#include "philo.h"
 
-int	ft_atoi(const char *str);
-
-void parsing(int ac, char **av);
-
-typedef struct s_philo
+size_t get_time(void)
 {
-	size_t		ttodie;
-	size_t		ttoeat;
-	size_t		ttosleep;
-	int 		nbr_philo;
-} 				t_philo;
+	struct timeval time;
 
-typedef struct s_data
-{
-
-}				t_data;
+	gettimeofday(&time, NULL);
+	return ((time.tv_sec / 1000) + (time.tv_usec * 1000));
+}

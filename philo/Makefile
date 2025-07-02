@@ -5,7 +5,8 @@ INCLUDE = -Iincludes
 
 PHILO_FILES = 	ft_atoi.c\
 				parsing.c\
-				main.c
+				main.c\
+				ft_time.c\
 
 UTILS = 
 

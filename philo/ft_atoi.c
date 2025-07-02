@@ -6,17 +6,17 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/05 14:51:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/06/30 18:59:22 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/02 19:06:08 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philosophers.h"
+#include "philo.h"
 
-int	ft_atoi(const char *str)
+unsigned int	ft_atoui(const char *str)
 {
 	int	i;
-	int	res;
-	int	nb;
+	unsigned int	res;
+	unsigned int	nb;
 
 	i = 0;
 	nb = 0;

@@ -6,11 +6,11 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 18:22:31 by willda-s          #+#    #+#             */
-/*   Updated: 2025/06/30 18:59:52 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/02 17:45:11 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philosophers.h"
+#include "philo.h"
 
 static int	ft_isdigit(int c)
 {
