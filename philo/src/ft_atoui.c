@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_atoi.c                                          :+:      :+:    :+:   */
+/*   ft_atoui.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/05 14:51:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/02 19:06:08 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/03 18:23:34 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philo.h"
+#include "../includes/philo.h"
 
 unsigned int	ft_atoui(const char *str)
 {
@@ -36,12 +36,3 @@ unsigned int	ft_atoui(const char *str)
 	}
 	return (nb * res);
 }
-/*
-int	main(void)
-{
-	char	*str;
-
-	str = "-21455454fs221545";
-	printf("%d\n", ft_atoi(str));
-	printf("%d", atoi(str));
-}*/

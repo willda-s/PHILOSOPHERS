@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   philo.h                                     :+:      :+:    :+:   */
+/*   ../includes/philo.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,6 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef PHILO_H
+#define PHILO_H
+
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,22 +20,16 @@
 #include <sys/time.h>
 #include <stdbool.h>
 
-int	ft_atoi(const char *str);
-
-void parsing(int ac, char **av);
-
-size_t get_time(void);
-
 typedef struct s_philo
 {
 	int 		id;
-	size_t		ttodie;
-	size_t		ttoeat;
-	size_t		ttosleep;
+	// size_t		ttodie;
+	// size_t		ttoeat;
+	// size_t		ttosleep;
 	size_t		last_meal_time;
 	bool		philo_dead;
-	pthread_mutex_t	left_fork;
-	pthread_mutex_t right_fork;
+	pthread_mutex_t	*left_fork;
+	pthread_mutex_t *right_fork;
 	pthread_t		thread;
 	
 }	t_philo;
@@ -46,5 +43,40 @@ typedef struct s_data
 	t_philo		*philo;
 	bool		start;
 	pthread_mutex_t	*fork;
-	pthread_mutex_t start_mutex;
-}				t_data;
+	// pthread_mutex_t start_mutex;
+	pthread_mutex_t print_mutex;
+
+}				t_data;	
+
+
+//-------------FT_ATOUI.c----------
+unsigned int	ft_atoui(const char *str);
+
+//-------------PARSING.C-----------
+void parsing(int ac, char **av);
+
+//-------------INIT.C--------------
+void init_data(t_data *data, char **av);
+
+void join_philo(t_data *data);
+
+//-------------FT_TIME.C-----------
+size_t get_time(void);
+
+//-------------ROUTINE.C-----------
+void *routine(void *arg);
+
+//-------------FT_FORK.C-----------
+void init_fork(t_data *data);
+
+void destroy_fork(t_data *data);
+
+//-------------UTILS.C-------------
+void print_fork_foreach_philo(t_data *data);
+
+void print_data(t_data *data);
+
+
+void free_all(t_data *data);
+
+#endif

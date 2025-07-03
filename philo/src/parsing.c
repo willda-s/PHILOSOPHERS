@@ -6,11 +6,11 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 18:22:31 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/02 17:45:11 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/03 16:49:11 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philo.h"
+#include "../includes/philo.h"
 
 static int	ft_isdigit(int c)
 {
@@ -45,14 +45,14 @@ void parsing(int ac, char **av)
 			if (!only_digit(av[i]))
 			{
 				printf("Syntax error\n");
-				exit(0);
+				exit(EXIT_FAILURE);
 			}
 			i++;
 		}
 		return ;
 	}
 	printf("Arguments error\n");
-	exit (0);
+	exit (EXIT_FAILURE);
 }
 
 

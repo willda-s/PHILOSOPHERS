@@ -1,14 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   routine.c                                          :+:      :+:    :+:   */
+/*   ft_fork.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 18:40:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/02 18:40:40 by willda-s         ###   ########.fr       */
+/*   Created: 2025/07/03 16:35:33 by willda-s          #+#    #+#             */
+/*   Updated: 2025/07/03 16:49:11 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philo.h"
+#include "../includes/philo.h"
 
+void init_fork(t_data *data)
+{
+	int i;
+
+	i = 0;
+	while(i < data->nbr_philo)
+	{
+		pthread_mutex_init(&data->fork[i], NULL);
+		i++;
+	}
+}
+
+void destroy_fork(t_data *data)
+{
+	int i;
+
+	i = 0;
+	while(i < data->nbr_philo)
+	{
+		pthread_mutex_destroy(&data->fork[i]);
+		i++;
+	}
+}

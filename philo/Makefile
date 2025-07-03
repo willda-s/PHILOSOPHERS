@@ -3,10 +3,16 @@ NAME = philo
 
 INCLUDE = -Iincludes
 
-PHILO_FILES = 	ft_atoi.c\
-				parsing.c\
-				main.c\
+PHILO_DIR = src/
+
+PHILO_FILES = 	ft_atoui.c\
+				ft_fork.c\
 				ft_time.c\
+				init.c\
+				main.c\
+				parsing.c\
+				routine.c\
+				utils.c\
 
 UTILS = 
 
@@ -15,9 +21,7 @@ MAKEFLAGS += --no-print-directory
 CC	= cc
 CFLAGS	= -Wall -Wextra -Werror -MMD -g3
 
-FILE =	$(PHILO_FILES)
-# $(addprefix $(PHILO_DIR), $(PHILO_FILES))\
-		$(UTILS)
+FILE =	$(addprefix $(PHILO_DIR), $(PHILO_FILES))
 		
 OBJ_DIR = obj/
 
