@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
+/*   By: williamguerreiro <williamguerreiro@stud    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 17:44:42 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/03 22:46:08 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/04 15:18:27 by williamguer      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ void init_philo(t_data *data)
 		data->philo[i].id = i;
 		data->philo[i].left_fork = &data->fork[i];
 		data->philo[i].right_fork = &data->fork[(i + 1) % data->nbr_philo];
-		// data->philo[i].last_meal_time = get_time();
+		data->philo[i].last_meal_time = get_time();
 		data->philo[i].philo_dead = false;
-		pthread_create(&data->philo[i].thread, NULL, &routine, &data->philo[i]);
+		pthread_create(&data->philo[i].thread, NULL, routine, &data->philo[i]);
 		i++;
 	}
 }
@@ -50,6 +50,8 @@ void init_data(t_data *data, char **av)
 	data->ttosleep = ft_atoui(av[4]);
 	data->start = false;
 	pthread_mutex_init(&data->print_mutex, NULL);
+	pthread_mutex_init(&data->start_mutex, NULL);
+	pthread_mutex_init(&data->death_mutex, NULL);
 	data->philo = malloc(sizeof(t_philo) * data->nbr_philo);	
 	if (!data->philo)
 		free_all(data);

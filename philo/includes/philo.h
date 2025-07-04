@@ -42,10 +42,11 @@ typedef struct s_data
 	size_t		ttosleep;
 	t_philo		*philo;
 	bool		start;
+	bool 		philo_dead;
 	pthread_mutex_t	*fork;
-	// pthread_mutex_t start_mutex;
+	pthread_mutex_t start_mutex;
 	pthread_mutex_t print_mutex;
-
+	pthread_mutex_t death_mutex;
 }				t_data;	
 
 
