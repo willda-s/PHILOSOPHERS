@@ -20,18 +20,17 @@
 #include <sys/time.h>
 #include <stdbool.h>
 
+typedef struct s_data t_data;
+
 typedef struct s_philo
 {
 	int 		id;
-	// size_t		ttodie;
-	// size_t		ttoeat;
-	// size_t		ttosleep;
 	size_t		last_meal_time;
 	bool		philo_dead;
 	pthread_mutex_t	*left_fork;
 	pthread_mutex_t *right_fork;
 	pthread_t		thread;
-	
+	t_data			*data;
 }	t_philo;
 
 typedef struct s_data
@@ -42,7 +41,7 @@ typedef struct s_data
 	size_t		ttosleep;
 	t_philo		*philo;
 	bool		start;
-	bool 		philo_dead;
+	bool 		philo_is_dead;
 	pthread_mutex_t	*fork;
 	pthread_mutex_t start_mutex;
 	pthread_mutex_t print_mutex;
@@ -58,6 +57,8 @@ void parsing(int ac, char **av);
 
 //-------------INIT.C--------------
 void init_data(t_data *data, char **av);
+
+void init_philo(t_data *data);
 
 void join_philo(t_data *data);
 
@@ -77,7 +78,9 @@ void print_fork_foreach_philo(t_data *data);
 
 void print_data(t_data *data);
 
+//-------------MAIN.C---------------
+void free_all(t_data *data, bool destroy);
 
-void free_all(t_data *data);
+void *check_philo_dead(void *arg);
 
 #endif

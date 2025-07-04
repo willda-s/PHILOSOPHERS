@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 16:35:33 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/03 16:49:11 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/04 19:44:38 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,5 @@ void destroy_fork(t_data *data)
 		pthread_mutex_destroy(&data->fork[i]);
 		i++;
 	}
+
 }

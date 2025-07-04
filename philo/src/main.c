@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: williamguerreiro <williamguerreiro@stud    +#+  +:+       +#+        */
+/*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 18:59:38 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/04 15:24:27 by williamguer      ###   ########.fr       */
+/*   Updated: 2025/07/04 23:54:41 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,20 +28,28 @@ void *check_philo_dead(void *arg)
                 pthread_mutex_lock(&data->print_mutex);
                 printf("%zu %d died\n", get_time(), data->philo[i].id + 1);
                 pthread_mutex_unlock(&data->print_mutex);
-                data->philo_dead = true;
+                data->philo->philo_dead = true;
                 pthread_mutex_unlock(&data->death_mutex);
-                return NULL;
+                return(NULL);
             }
             pthread_mutex_unlock(&data->death_mutex);
             i++;
         }
         usleep(1000);
     }
-    return NULL;
+    return (NULL);
 }
 
-void free_all(t_data *data)
+void free_all(t_data *data, bool destroy)
 {
+	pthread_mutex_destroy(&data->print_mutex);
+	pthread_mutex_destroy(&data->start_mutex);
+	pthread_mutex_destroy(&data->death_mutex);
+	if (destroy)
+	{
+		join_philo(data);
+		destroy_fork(data);
+	}
 	if (data->philo)
 		free(data->philo);
 	if (data->fork)
@@ -58,21 +66,13 @@ int main(int ac, char **av)
 	parsing(ac, av);
 	data = malloc(sizeof(t_data));
 	if (!data)
-		return 1;
+		return (EXIT_FAILURE);
 	init_data(data, av);
+	init_fork(data);
+	init_philo(data);
 	pthread_create(&supervisor, NULL, check_philo_dead, data);
-
-
-	
 	print_fork_foreach_philo(data);
-	join_philo(data);
-	destroy_fork(data);
-	pthread_mutex_destroy(&data->print_mutex);
-	free_all(data);
+	free_all(data, 1);
 }
-
-//fonction pour tous les faire partir en meme temps
-//routine
-//
 
 //number_of_philosophers time_to_die time_to_eat time_to_sleep
