@@ -27,11 +27,10 @@ void synchronize_start(t_data *data)
 void *routine(void *arg)
 {
 	t_philo *philo = (t_philo *)arg;
-	pthread_t tid = pthread_self();
 	
 	synchronize_start(philo->data);
 	pthread_mutex_lock(&philo->data->print_mutex);
-	printf("Thread running %ld!\n", (unsigned long)tid);
+	printf("Thread running %u!\n", philo->id);
 	pthread_mutex_unlock(&philo->data->print_mutex);
     return (NULL);
 }

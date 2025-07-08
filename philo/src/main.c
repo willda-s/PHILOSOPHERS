@@ -28,7 +28,7 @@ void *check_philo_dead(void *arg)
                 pthread_mutex_lock(&data->print_mutex);
                 printf("%zu %d died\n", get_time(), data->philo[i].id + 1);
                 pthread_mutex_unlock(&data->print_mutex);
-                data->philo->philo_dead = true;
+                data->philo_is_dead = true;
                 pthread_mutex_unlock(&data->death_mutex);
                 return(NULL);
             }
@@ -42,14 +42,14 @@ void *check_philo_dead(void *arg)
 
 void free_all(t_data *data, bool destroy)
 {
-	pthread_mutex_destroy(&data->print_mutex);
-	pthread_mutex_destroy(&data->start_mutex);
-	pthread_mutex_destroy(&data->death_mutex);
 	if (destroy)
 	{
 		join_philo(data);
 		destroy_fork(data);
 	}
+	pthread_mutex_destroy(&data->print_mutex);
+	pthread_mutex_destroy(&data->start_mutex);
+	pthread_mutex_destroy(&data->death_mutex);
 	if (data->philo)
 		free(data->philo);
 	if (data->fork)
@@ -70,8 +70,11 @@ int main(int ac, char **av)
 	init_data(data, av);
 	init_fork(data);
 	init_philo(data);
+    pthread_mutex_lock(&data->start_mutex);
+    data->start = true;
+    pthread_mutex_unlock(&data->start_mutex);
 	pthread_create(&supervisor, NULL, check_philo_dead, data);
-	print_fork_foreach_philo(data);
+	// print_fork_foreach_philo(data);
 	free_all(data, 1);
 }
 

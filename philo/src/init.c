@@ -41,7 +41,6 @@ void init_philo(t_data *data)
 		pthread_create(&data->philo[i].thread, NULL, routine, &data->philo[i]);
 		i++;
 	}
-	data->start = true;
 }
 
 void init_data(t_data *data, char **av)
@@ -57,8 +56,8 @@ void init_data(t_data *data, char **av)
 	pthread_mutex_init(&data->death_mutex, NULL);
 	data->philo = malloc(sizeof(t_philo) * data->nbr_philo);	
 	if (!data->philo)
-		free_all(data, 0);
+	free_all(data, 0);
 	data->fork = malloc(sizeof(pthread_mutex_t) * data->nbr_philo);
 	if (!data->fork)
-		free_all(data, 0);
+	free_all(data, 0);
 }
