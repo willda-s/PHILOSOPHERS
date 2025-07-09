@@ -26,7 +26,7 @@ void *check_philo_dead(void *arg)
             if ((get_time() - data->philo[i].last_meal_time) > data->ttodie)
             {
                 pthread_mutex_lock(&data->print_mutex);
-                printf("%zu %d died\n", get_time(), data->philo[i].id + 1);
+                printf("%zu %d died\n", get_time() - data->start_time, data->philo[i].id + 1);
                 pthread_mutex_unlock(&data->print_mutex);
                 data->philo_is_dead = true;
                 pthread_mutex_unlock(&data->death_mutex);
@@ -69,6 +69,7 @@ int main(int ac, char **av)
 		return (EXIT_FAILURE);
 	init_data(data, av);
 	init_fork(data);
+    data->start_time = get_time();
 	init_philo(data);
     pthread_mutex_lock(&data->start_mutex);
     data->start = true;

@@ -30,3 +30,24 @@ void print_data(t_data *data)
 	printf("ttoeat = %zu\n", data->ttoeat);
 	printf("ttosleep = %zu\n", data->ttosleep);
 }
+
+void print_eating(t_philo *philo)
+{
+    pthread_mutex_lock(&philo->data->print_mutex);
+    printf("%zu %d is eating\n", get_time() - philo->data->start_time, philo->id + 1);
+    pthread_mutex_unlock(&philo->data->print_mutex);
+}
+
+void print_sleeping(t_philo *philo)
+{
+    pthread_mutex_lock(&philo->data->print_mutex);
+    printf("%zu %d is sleeping\n", get_time() - philo->data->start_time, philo->id + 1);
+    pthread_mutex_unlock(&philo->data->print_mutex);
+}
+
+void print_thinking(t_philo *philo)
+{
+    pthread_mutex_lock(&philo->data->print_mutex);
+    printf("%zu %d is thinking\n", get_time() - philo->data->start_time, philo->id + 1);
+    pthread_mutex_unlock(&philo->data->print_mutex);
+}

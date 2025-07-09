@@ -39,6 +39,7 @@ typedef struct s_data
 	size_t		ttodie;
 	size_t		ttoeat;
 	size_t		ttosleep;
+	size_t		start_time;
 	t_philo		*philo;
 	bool		start;
 	bool 		philo_is_dead;
@@ -77,6 +78,12 @@ void destroy_fork(t_data *data);
 void print_fork_foreach_philo(t_data *data);
 
 void print_data(t_data *data);
+
+void print_eating(t_philo *philo);
+
+void print_sleeping(t_philo *philo);
+
+void print_thinking(t_philo *philo);
 
 //-------------MAIN.C---------------
 void free_all(t_data *data, bool destroy);

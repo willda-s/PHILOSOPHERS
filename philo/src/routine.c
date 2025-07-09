@@ -12,7 +12,7 @@
 
 #include "../includes/philo.h"
 
-void synchronize_start(t_data *data)
+static void synchronize_start(t_data *data)
 {
 	pthread_mutex_lock(&data->start_mutex);
 	while (!data->start)
@@ -24,13 +24,54 @@ void synchronize_start(t_data *data)
 	pthread_mutex_unlock(&data->start_mutex);
 }
 
-void *routine(void *arg)
+static void	philo_take_forks(t_philo *philo)
 {
-	t_philo *philo = (t_philo *)arg;
-	
-	synchronize_start(philo->data);
-	pthread_mutex_lock(&philo->data->print_mutex);
-	printf("Thread running %u!\n", philo->id);
-	pthread_mutex_unlock(&philo->data->print_mutex);
+    if (philo->id % 2 == 0)
+    {
+        pthread_mutex_lock(philo->left_fork);
+        pthread_mutex_lock(philo->right_fork);
+    }
+    else
+    {
+        pthread_mutex_lock(philo->right_fork);
+        pthread_mutex_lock(philo->left_fork);
+    }
+}
+
+static void	philo_eat(t_philo *philo)
+{
+    print_eating(philo);
+    pthread_mutex_lock(&philo->data->death_mutex);
+    philo->last_meal_time = get_time();
+    pthread_mutex_unlock(&philo->data->death_mutex);
+    usleep(philo->data->ttoeat * 1000);
+    pthread_mutex_unlock(philo->left_fork);
+    pthread_mutex_unlock(philo->right_fork);
+}
+
+void	*routine(void *arg)
+{
+    t_philo	*philo;
+
+    philo = (t_philo *)arg;
+    synchronize_start(philo->data);
+    pthread_mutex_lock(&philo->data->death_mutex);
+    philo->last_meal_time = get_time();
+    pthread_mutex_unlock(&philo->data->death_mutex);
+    while (1)
+    {
+        pthread_mutex_lock(&philo->data->death_mutex);
+        if (philo->data->philo_is_dead)
+        {
+            pthread_mutex_unlock(&philo->data->death_mutex);
+            break;
+        }
+        pthread_mutex_unlock(&philo->data->death_mutex);
+        philo_take_forks(philo);
+        philo_eat(philo);
+        print_sleeping(philo);
+        usleep(philo->data->ttosleep * 1000);
+        print_thinking(philo);
+    }
     return (NULL);
 }
