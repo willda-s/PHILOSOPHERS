@@ -24,8 +24,13 @@ static void synchronize_start(t_data *data)
 	pthread_mutex_unlock(&data->start_mutex);
 }
 
-static void	philo_take_forks(t_philo *philo)
+static int philo_take_forks(t_philo *philo)
 {
+    if (philo->data->nbr_philo == 1)
+    {
+        usleep(philo->data->ttodie * 1000);
+        return (0);
+    }
     if (philo->id % 2 == 0)
     {
         pthread_mutex_lock(philo->left_fork);
@@ -36,6 +41,7 @@ static void	philo_take_forks(t_philo *philo)
         pthread_mutex_lock(philo->right_fork);
         pthread_mutex_lock(philo->left_fork);
     }
+    return (1);
 }
 
 static void	philo_eat(t_philo *philo)
@@ -67,11 +73,14 @@ void	*routine(void *arg)
             break;
         }
         pthread_mutex_unlock(&philo->data->death_mutex);
-        philo_take_forks(philo);
+        if (!philo_take_forks(philo))
+            break;
         philo_eat(philo);
         print_sleeping(philo);
         usleep(philo->data->ttosleep * 1000);
         print_thinking(philo);
+        if (philo->data->nbr_philo % 2 == 1)
+            usleep((philo->data->ttoeat * 2 - philo->data->ttosleep) * 1000);
     }
     return (NULL);
 }
