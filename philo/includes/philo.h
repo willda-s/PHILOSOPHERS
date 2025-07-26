@@ -26,6 +26,7 @@ typedef struct s_philo
 {
 	int 		id;
 	size_t		last_meal_time;
+	size_t		i_meal;
 	bool		philo_dead;
 	pthread_mutex_t	*left_fork;
 	pthread_mutex_t *right_fork;
@@ -39,6 +40,7 @@ typedef struct s_data
 	size_t		ttodie;
 	size_t		ttoeat;
 	size_t		ttosleep;
+	size_t		nbr_eat;
 	size_t		start_time;
 	t_philo		*philo;
 	bool		start;

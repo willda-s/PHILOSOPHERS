@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:40:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/04 23:56:38 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/26 17:46:42 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ static void	philo_eat(t_philo *philo)
     print_eating(philo);
     pthread_mutex_lock(&philo->data->death_mutex);
     philo->last_meal_time = get_time();
+	philo->i_meal++;
     pthread_mutex_unlock(&philo->data->death_mutex);
     usleep(philo->data->ttoeat * 1000);
     pthread_mutex_unlock(philo->left_fork);
@@ -77,10 +78,12 @@ void	*routine(void *arg)
             break;
         philo_eat(philo);
         print_sleeping(philo);
+		if (philo->i_meal == philo->data->nbr_eat)
+			break;
         usleep(philo->data->ttosleep * 1000);
         print_thinking(philo);
         if (philo->data->nbr_philo % 2 == 1)
-            usleep((philo->data->ttoeat * 2 - philo->data->ttosleep) * 1000);
+			usleep((philo->data->ttoeat * 2 - philo->data->ttosleep) * 1000);
     }
     return (NULL);
 }
