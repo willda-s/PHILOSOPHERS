@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 18:59:38 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/26 17:42:01 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/27 00:58:28 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void *check_philo_dead(void *arg)
             if ((get_time() - data->philo[i].last_meal_time) > data->ttodie)
             {
                 pthread_mutex_lock(&data->print_mutex);
-                printf("%zu %d died\n", get_time() - data->start_time, data->philo[i].id + 1);
+                printf("%llu %d died\n", get_time() - data->start_time, data->philo[i].id + 1);
                 pthread_mutex_unlock(&data->print_mutex);
                 data->philo_is_dead = true;
                 pthread_mutex_unlock(&data->death_mutex);
@@ -35,7 +35,7 @@ void *check_philo_dead(void *arg)
             pthread_mutex_unlock(&data->death_mutex);
             i++;
         }
-        usleep(1000);
+        ft_usleep(1000);
     }
     return (NULL);
 }
@@ -79,4 +79,4 @@ int main(int ac, char **av)
 	free_all(data, 1);
 }
 
-//number_of_philosophers time_to_die time_to_eat time_to_sleep
+//number_of_philosophers time_to_die time_to_eat time_to_sleep nbr_of_meal_for_each_philo

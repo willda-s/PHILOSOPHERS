@@ -66,7 +66,9 @@ void init_philo(t_data *data);
 void join_philo(t_data *data);
 
 //-------------FT_TIME.C-----------
-size_t get_time(void);
+long long get_time(void);
+
+void	ft_usleep(long long time_in_ms);
 
 //-------------ROUTINE.C-----------
 void *routine(void *arg);

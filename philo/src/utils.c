@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 16:41:21 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/03 16:49:11 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/27 01:01:42 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,20 +34,20 @@ void print_data(t_data *data)
 void print_eating(t_philo *philo)
 {
     pthread_mutex_lock(&philo->data->print_mutex);
-    printf("%zu %d is eating\n", get_time() - philo->data->start_time, philo->id + 1);
+    printf("%llu %d is eating\n", get_time() - philo->data->start_time, philo->id + 1);
     pthread_mutex_unlock(&philo->data->print_mutex);
 }
 
 void print_sleeping(t_philo *philo)
 {
     pthread_mutex_lock(&philo->data->print_mutex);
-    printf("%zu %d is sleeping\n", get_time() - philo->data->start_time, philo->id + 1);
+    printf("%llu %d is sleeping\n", get_time() - philo->data->start_time, philo->id + 1);
     pthread_mutex_unlock(&philo->data->print_mutex);
 }
 
 void print_thinking(t_philo *philo)
 {
     pthread_mutex_lock(&philo->data->print_mutex);
-    printf("%zu %d is thinking\n", get_time() - philo->data->start_time, philo->id + 1);
+    printf("%llu %d is thinking\n", get_time() - philo->data->start_time, philo->id + 1);
     pthread_mutex_unlock(&philo->data->print_mutex);
 }
