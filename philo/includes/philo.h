@@ -37,6 +37,7 @@ typedef struct s_philo
 typedef struct s_data
 {
 	int		nbr_philo;
+	pthread_t supervisor;
 	size_t		ttodie;
 	size_t		ttoeat;
 	size_t		ttosleep;
@@ -51,6 +52,9 @@ typedef struct s_data
 	pthread_mutex_t death_mutex;
 }				t_data;	
 
+
+
+int check_death(t_philo *philo);
 
 //-------------FT_ATOUI.c----------
 unsigned int	ft_atoui(const char *str);
@@ -83,11 +87,11 @@ void print_fork_foreach_philo(t_data *data);
 
 void print_data(t_data *data);
 
-void print_eating(t_philo *philo);
+int print_eating(t_philo *philo);
 
-void print_sleeping(t_philo *philo);
+int print_sleeping(t_philo *philo);
 
-void print_thinking(t_philo *philo);
+int print_thinking(t_philo *philo);
 
 //-------------MAIN.C---------------
 void free_all(t_data *data, bool destroy);

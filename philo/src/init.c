@@ -6,12 +6,24 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 17:44:42 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/26 16:28:51 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/29 22:36:04 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philo.h"
 
+
+int check_death(t_philo *philo)
+{
+	pthread_mutex_lock(&philo->data->death_mutex);
+	if (philo->data->philo_is_dead)
+	{
+		pthread_mutex_unlock(&philo->data->death_mutex);
+		return (0);
+	}
+	pthread_mutex_unlock(&philo->data->death_mutex);
+	return (1);
+}
 void join_philo(t_data *data)
 {
 	int i;
