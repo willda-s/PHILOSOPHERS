@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 16:35:33 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/29 18:03:48 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/30 23:00:11 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void init_fork(t_data *data)
 {
-	int i;
+	size_t i;
 
 	i = 0;
 	while(i < data->nbr_philo)
@@ -26,7 +26,7 @@ void init_fork(t_data *data)
 
 void destroy_fork(t_data *data)
 {
-	int i;
+	size_t i;
 
 	i = 0;
 	while(i < data->nbr_philo)
@@ -35,4 +35,57 @@ void destroy_fork(t_data *data)
 		i++;
 	}
 
+}
+
+static void take_left_fork(t_philo *philo)
+{
+	while (1)
+	{
+		pthread_mutex_lock(philo->left_fork);
+		if (!philo->l_fork)
+		{
+			philo->l_fork = true;
+			pthread_mutex_unlock(philo->left_fork);
+			break;
+		}
+		pthread_mutex_unlock(philo->left_fork);
+	}
+}
+
+static void take_right_fork(t_philo *philo)
+{
+	while (1)
+	{
+		pthread_mutex_lock(philo->right_fork);
+		if (!philo->r_fork)
+		{
+			philo->r_fork = true;
+			pthread_mutex_unlock(philo->right_fork);
+			break;
+		}
+		pthread_mutex_unlock(philo->right_fork);
+	}
+}
+
+int philo_take_forks(t_philo *philo)
+{
+	if (philo->data->nbr_philo == 1)
+	{
+		ft_usleep(philo->data->ttodie);
+		return (0);
+	}
+	if (philo->id % 2 == 0)
+	{
+		take_left_fork(philo);
+		take_right_fork(philo);
+		philo_eat(philo, philo->left_fork, philo->right_fork);
+	}
+	else
+	{
+		take_right_fork(philo);
+		take_left_fork(philo);
+		philo_eat(philo, philo->right_fork, philo->left_fork);
+	}
+	
+	return (1);
 }

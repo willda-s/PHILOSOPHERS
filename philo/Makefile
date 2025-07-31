@@ -13,6 +13,7 @@ PHILO_FILES = 	ft_atoui.c\
 				parsing.c\
 				routine.c\
 				utils.c\
+				check_death.c
 
 UTILS = 
 

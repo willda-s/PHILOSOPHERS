@@ -27,17 +27,20 @@ typedef struct s_philo
 	int 		id;
 	size_t		last_meal_time;
 	size_t		i_meal;
-	bool		philo_dead;
 	pthread_mutex_t	*left_fork;
 	pthread_mutex_t *right_fork;
+	bool		philo_dead;
+	bool			l_fork;
+	bool			r_fork;
 	pthread_t		thread;
 	t_data			*data;
 }	t_philo;
 
 typedef struct s_data
 {
-	int		nbr_philo;
 	pthread_t supervisor;
+	size_t		count;
+	size_t		nbr_philo;
 	size_t		ttodie;
 	size_t		ttoeat;
 	size_t		ttosleep;
@@ -82,6 +85,10 @@ void init_fork(t_data *data);
 
 void destroy_fork(t_data *data);
 
+int philo_take_forks(t_philo *philo);
+
+void set_bool_false(t_philo *philo);
+
 //-------------UTILS.C-------------
 void print_fork_foreach_philo(t_data *data);
 
@@ -97,5 +104,7 @@ int print_thinking(t_philo *philo);
 void free_all(t_data *data, bool destroy);
 
 void *check_philo_dead(void *arg);
+
+void philo_eat(t_philo *philo, pthread_mutex_t *first, pthread_mutex_t *second);
 
 #endif

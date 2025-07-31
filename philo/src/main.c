@@ -6,58 +6,18 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 18:59:38 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/29 22:37:08 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/30 19:44:35 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philo.h"
 
-void *check_philo_dead(void *arg)
-{
-    t_data *data = (t_data *)arg;
-    int i;
-	int count;
-
-    while (1)
-    {
-        i = 0;
-		count = 0;
-        while (i < data->nbr_philo)
-        {
-            pthread_mutex_lock(&data->death_mutex);
-            if ((get_time() - data->philo[i].last_meal_time) > data->ttodie)
-            {
-                pthread_mutex_lock(&data->print_mutex);
-                printf("%llu %d died\n", get_time() - data->start_time, data->philo[i].id + 1);
-                pthread_mutex_unlock(&data->print_mutex);
-                data->philo_is_dead = true;
-                pthread_mutex_unlock(&data->death_mutex);
-                return(NULL);
-            }
-			if (data->nbr_eat && data->philo[i].i_meal >= data->nbr_eat)
-			{
-				count++;
-				if (count == data->nbr_philo)
-				{
-					data->philo_is_dead = true;
-                	pthread_mutex_unlock(&data->death_mutex);
-					return (NULL);
-				}
-			}
-            pthread_mutex_unlock(&data->death_mutex);
-            i++;
-        }
-        ft_usleep(100);
-    }
-    return (NULL);
-} 
-
 void free_all(t_data *data, bool destroy)
 {
 	if (destroy)
 	{
-		join_philo(data);
 		pthread_join(data->supervisor, NULL);
+		join_philo(data);
 		destroy_fork(data);
 	}
 	pthread_mutex_destroy(&data->print_mutex);

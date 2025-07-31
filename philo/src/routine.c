@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:40:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/29 22:40:12 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/07/30 23:00:16 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,35 +24,26 @@ static void synchronize_start(t_data *data)
 	pthread_mutex_unlock(&data->start_mutex);
 }
 
-static int philo_take_forks(t_philo *philo)
-{
-    if (philo->data->nbr_philo == 1)
-    {
-		ft_usleep(philo->data->ttodie);
-        return (0);
-    }
-    if (philo->id % 2 == 0)
-    {
-        pthread_mutex_lock(philo->left_fork);
-        pthread_mutex_lock(philo->right_fork);
-    }
-    else
-    {
-        pthread_mutex_lock(philo->right_fork);
-        pthread_mutex_lock(philo->left_fork);
-    }
-    return (1);
-}
 
-static void philo_eat(t_philo *philo)
+void philo_eat(t_philo *philo, pthread_mutex_t *first, pthread_mutex_t *second)
 {
-    ft_usleep(philo->data->ttoeat);
-	pthread_mutex_lock(&philo->data->death_mutex);
-    philo->last_meal_time = get_time();
-	philo->i_meal++;
-    pthread_mutex_unlock(&philo->data->death_mutex);
-    pthread_mutex_unlock(philo->left_fork);
-    pthread_mutex_unlock(philo->right_fork);
+	pthread_mutex_lock(first);
+	pthread_mutex_lock(second);
+	if (philo->l_fork && philo->r_fork)
+	{
+		if (!print_eating(philo))
+			return ;
+		ft_usleep(philo->data->ttoeat);
+		pthread_mutex_lock(&philo->data->death_mutex);
+		philo->last_meal_time = get_time();
+		if (philo->data->nbr_eat)
+			philo->i_meal++;
+		pthread_mutex_unlock(&philo->data->death_mutex);
+		philo->l_fork = false;
+		philo->r_fork = false;
+	}
+	pthread_mutex_unlock(first);
+	pthread_mutex_unlock(second);
 }
 
 void	*routine(void *arg)
@@ -70,15 +61,12 @@ void	*routine(void *arg)
 			break;
 		if (!philo_take_forks(philo))
             break;
-		if (!print_eating(philo))
-			break;
-    	philo_eat(philo);
         if (!print_sleeping(philo))
 			break;
         ft_usleep(philo->data->ttosleep);
         if (!print_thinking(philo))
 			break;
-        if (philo->data->nbr_philo % 2 == 1)
+		if (philo->data->nbr_philo % 2 == 1)
 			ft_usleep((philo->data->ttoeat * 2 - philo->data->ttosleep));
     }
     return (NULL);
