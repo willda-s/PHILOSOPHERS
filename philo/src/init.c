@@ -6,14 +6,13 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 17:44:42 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/30 22:29:36 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/03 06:18:12 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philo.h"
 
-
-int check_death(t_philo *philo)
+int	check_death(t_philo *philo)
 {
 	pthread_mutex_lock(&philo->data->death_mutex);
 	if (philo->data->philo_is_dead)
@@ -24,25 +23,27 @@ int check_death(t_philo *philo)
 	pthread_mutex_unlock(&philo->data->death_mutex);
 	return (1);
 }
-void join_philo(t_data *data)
+
+void	join_philo(t_data *data)
 {
-	size_t i;
-	void *res;
+	size_t	i;
+	void	*res;
 
 	i = 0;
-	while(i < data->nbr_philo)
+	while (i < data->nbr_philo)
 	{
 		pthread_join(data->philo[i].thread, &res);
 		i++;
 	}
+	pthread_join(data->supervisor, NULL);
 }
 
-void init_philo(t_data *data)
+void	init_philo(t_data *data)
 {
-	size_t i;
+	size_t	i;
 
 	i = 0;
-	while(i < data->nbr_philo)
+	while (i < data->nbr_philo)
 	{
 		data->philo[i].id = i;
 		data->philo[i].left_fork = &data->fork[i];
@@ -58,9 +59,15 @@ void init_philo(t_data *data)
 	}
 }
 
-void init_data(t_data *data, char **av)
+void	init_data(t_data *data, char **av)
 {
 	data->nbr_philo = ft_atoui(av[1]);
+	if (data->nbr_philo <= 0)
+	{
+		printf("Error\nNumber of philosophers");
+		free(data);
+		exit(0);
+	}
 	data->ttodie = ft_atoui(av[2]);
 	data->ttoeat = ft_atoui(av[3]);
 	data->ttosleep = ft_atoui(av[4]);
@@ -72,7 +79,7 @@ void init_data(t_data *data, char **av)
 	pthread_mutex_init(&data->print_mutex, NULL);
 	pthread_mutex_init(&data->start_mutex, NULL);
 	pthread_mutex_init(&data->death_mutex, NULL);
-	data->philo = malloc(sizeof(t_philo) * data->nbr_philo);	
+	data->philo = malloc(sizeof(t_philo) * data->nbr_philo);
 	if (!data->philo)
 		free_all(data, 0);
 	data->fork = malloc(sizeof(pthread_mutex_t) * data->nbr_philo);

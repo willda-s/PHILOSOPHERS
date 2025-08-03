@@ -6,20 +6,19 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 17:05:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/30 17:31:53 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/03 06:17:57 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philo.h"
 
-long long get_time(void)
+long long	get_time(void)
 {
-	struct timeval time;
+	struct timeval	time;
 
 	gettimeofday(&time, NULL);
 	return ((time.tv_sec * 1000) + (time.tv_usec / 1000));
 }
-
 
 void	ft_usleep(long long time_in_ms)
 {

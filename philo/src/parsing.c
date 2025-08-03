@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 18:22:31 by willda-s          #+#    #+#             */
-/*   Updated: 2025/07/26 16:24:12 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/03 06:19:23 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,12 @@ static int	ft_isdigit(int c)
 		return (0);
 }
 
-static bool only_digit(char *av)
+static bool	only_digit(char *av)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	while(av[i])
+	while (av[i])
 	{
 		if (!ft_isdigit(av[i]))
 			return (false);
@@ -33,10 +33,11 @@ static bool only_digit(char *av)
 	}
 	return (true);
 }
-void parsing(int ac, char **av)
+
+void	parsing(int ac, char **av)
 {
 	int	i;
-	
+
 	i = 1;
 	if (ac >= 5 && ac <= 6)
 	{
@@ -52,9 +53,5 @@ void parsing(int ac, char **av)
 		return ;
 	}
 	printf("Arguments error\n");
-	exit (EXIT_FAILURE);
+	exit(EXIT_FAILURE);
 }
-
-
-//la limite de philo est de 200, time_to_die time_to_sleep, time_to_eat ne doivent pas faire - de 60ms
-//ses valeurs sont limites par le sujet de correction, dois-je quand meme les securiser dans mon code ???? 
