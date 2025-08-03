@@ -6,13 +6,22 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/05 14:51:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 06:17:14 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/03 07:31:48 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philo.h"
-
-unsigned int	ft_atoui(const char *str)
+static void		check_overflow(const char *str, unsigned int nb, int i, t_data *data)
+{
+		if (nb > (UINT_MAX - (str[i] - '0')) / 10)
+		{
+			printf("Error\nOverflow in argument");
+			free(data);
+			exit (EXIT_FAILURE);
+		}
+		return;
+}
+unsigned int	ft_atoui(const char *str, t_data *data)
 {
 	int				i;
 	unsigned int	res;
@@ -31,6 +40,7 @@ unsigned int	ft_atoui(const char *str)
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
+		check_overflow(str, nb, i, data);
 		nb = nb * 10 + (str[i] - 48);
 		i++;
 	}

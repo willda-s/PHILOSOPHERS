@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 17:44:42 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 06:18:12 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/03 07:37:51 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,18 +61,19 @@ void	init_philo(t_data *data)
 
 void	init_data(t_data *data, char **av)
 {
-	data->nbr_philo = ft_atoui(av[1]);
-	if (data->nbr_philo <= 0)
+	data->nbr_philo = ft_atoui(av[1], data);
+	if (data->nbr_philo <= 0 || data->nbr_philo > 200)
 	{
 		printf("Error\nNumber of philosophers");
 		free(data);
-		exit(0);
+		exit(EXIT_FAILURE);
 	}
-	data->ttodie = ft_atoui(av[2]);
-	data->ttoeat = ft_atoui(av[3]);
-	data->ttosleep = ft_atoui(av[4]);
+	data->ttodie = ft_atoui(av[2], data);
+	data->ttoeat = ft_atoui(av[3], data);
+	data->ttosleep = ft_atoui(av[4], data);
+	data->nbr_eat = -1;
 	if (av[5])
-		data->nbr_eat = ft_atoui(av[5]);
+		data->nbr_eat = ft_atoui(av[5], data);
 	data->start = false;
 	data->philo_is_dead = false;
 	data->count = 0;

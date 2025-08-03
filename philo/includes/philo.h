@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/03 06:23:06 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 06:23:11 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/03 07:38:38 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <stdlib.h>
 # include <sys/time.h>
 # include <unistd.h>
+# include <limits.h>
 
 typedef struct s_data	t_data;
 
@@ -44,7 +45,7 @@ typedef struct s_data
 	size_t				ttodie;
 	size_t				ttoeat;
 	size_t				ttosleep;
-	size_t				nbr_eat;
+	int					nbr_eat;
 	size_t				start_time;
 	t_philo				*philo;
 	bool				start;
@@ -57,7 +58,7 @@ typedef struct s_data
 
 int						check_death(t_philo *philo);
 
-unsigned int			ft_atoui(const char *str);
+unsigned int	ft_atoui(const char *str, t_data *data);
 
 void					parsing(int ac, char **av);
 

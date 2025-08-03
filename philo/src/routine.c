@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:40:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 06:19:30 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/03 07:37:56 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,7 @@ void	philo_eat(t_philo *philo, pthread_mutex_t *first,
 		ft_usleep(philo->data->ttoeat);
 		pthread_mutex_lock(&philo->data->death_mutex);
 		philo->last_meal_time = get_time();
-		if (philo->data->nbr_eat)
-			philo->i_meal++;
+		philo->i_meal++;
 		pthread_mutex_unlock(&philo->data->death_mutex);
 		philo->l_fork = false;
 		philo->r_fork = false;
