@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 19:44:02 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 07:38:58 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/08 16:03:20 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,8 @@
 static int	check_nbrofmeal(t_philo *philo)
 {
 	pthread_mutex_lock(&philo->data->death_mutex);
-	if (philo->data->nbr_eat != -1 && philo->i_meal >= (size_t)philo->data->nbr_eat)
+	if (philo->data->nbr_eat != -1
+		&& philo->i_meal >= (size_t)philo->data->nbr_eat)
 	{
 		philo->data->count++;
 		if (philo->data->count == philo->data->nbr_philo)

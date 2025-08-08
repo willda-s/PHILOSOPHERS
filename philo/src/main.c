@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 18:59:38 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 07:24:10 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/08 16:19:27 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,7 @@ int	main(int ac, char **av)
 	free_all(data, 1);
 }
 
-// number_of_philosophers time_to_die time_to_eat time_to_sleep nbr_of_meal_for_each_philo
-
 /*
 	TO DO :
-			ft_atoui avec secure overflow et underflow
 			secure les inits ?
 */

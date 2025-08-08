@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/03 06:23:06 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 07:38:38 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/07 14:51:58 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ typedef struct s_data
 
 int						check_death(t_philo *philo);
 
-unsigned int	ft_atoui(const char *str, t_data *data);
+unsigned int			ft_atoui(const char *str, t_data *data);
 
 void					parsing(int ac, char **av);
 

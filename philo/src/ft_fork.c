@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 16:35:33 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/06 17:10:48 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/08 18:13:43 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,11 @@ void	init_fork(t_data *data)
 	i = 0;
 	while (i < data->nbr_philo)
 	{
-		pthread_mutex_init(&data->fork[i], NULL);
+		if (pthread_mutex_init(&data->fork[i], NULL) == -1)
+		{
+			destroy_fork(data);
+			free_all(data, 0);
+		}
 		i++;
 	}
 }
@@ -29,7 +33,7 @@ void	destroy_fork(t_data *data)
 	size_t	i;
 
 	i = 0;
-	while (i < data->nbr_philo)
+	while (i < data->nbr_philo && &data->fork && &data->fork[i])
 	{
 		pthread_mutex_destroy(&data->fork[i]);
 		i++;

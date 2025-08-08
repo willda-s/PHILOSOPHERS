@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 17:44:42 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/06 17:10:50 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/08 18:14:31 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,10 +53,40 @@ void	init_philo(t_data *data)
 		data->philo[i].philo_dead = false;
 		data->philo[i].data = data;
 		data->philo[i].l_fork = false;
-		data->philo[i].r_fork = data->philo[(i + 1) % data->nbr_philo].l_fork;
-		pthread_create(&data->philo[i].thread, NULL, routine, &data->philo[i]);
+		data->philo[i].r_fork = false;
+		if (pthread_create(&data->philo[i].thread, NULL, routine,
+				&data->philo[i]) == -1)
+			free_all(data, 0);
 		i++;
 	}
+}
+
+static void	init_datafinal(t_data *data)
+{
+	if (pthread_mutex_init(&data->print_mutex, NULL) == -1)
+	{
+		free(data);
+		exit(EXIT_FAILURE);
+	}
+	if (pthread_mutex_init(&data->start_mutex, NULL) == -1)
+	{
+		pthread_mutex_destroy(&data->print_mutex);
+		free(data);
+		exit(EXIT_FAILURE);
+	}
+	if (pthread_mutex_init(&data->death_mutex, NULL) == -1)
+	{
+		pthread_mutex_destroy(&data->print_mutex);
+		pthread_mutex_destroy(&data->start_mutex);
+		free(data);
+		exit(EXIT_FAILURE);
+	}
+	data->philo = malloc(sizeof(t_philo) * data->nbr_philo);
+	if (!data->philo)
+		free_all(data, 0);
+	data->fork = malloc(sizeof(pthread_mutex_t) * data->nbr_philo);
+	if (!data->fork)
+		free_all(data, 0);
 }
 
 void	init_data(t_data *data, char **av)
@@ -77,13 +107,5 @@ void	init_data(t_data *data, char **av)
 	data->start = false;
 	data->philo_is_dead = false;
 	data->count = 0;
-	pthread_mutex_init(&data->print_mutex, NULL);
-	pthread_mutex_init(&data->start_mutex, NULL);
-	pthread_mutex_init(&data->death_mutex, NULL);
-	data->philo = malloc(sizeof(t_philo) * data->nbr_philo);
-	if (!data->philo)
-		free_all(data, 0);
-	data->fork = malloc(sizeof(pthread_mutex_t) * data->nbr_philo);
-	if (!data->fork)
-		free_all(data, 0);
+	init_datafinal(data);
 }
