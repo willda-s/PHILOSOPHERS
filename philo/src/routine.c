@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:40:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 07:37:56 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/09 20:50:47 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	synchronize_start(t_data *data)
 	while (!data->start)
 	{
 		pthread_mutex_unlock(&data->start_mutex);
-		ft_usleep(1);
+		ft_usleep(50);
 		pthread_mutex_lock(&data->start_mutex);
 	}
 	pthread_mutex_unlock(&data->start_mutex);

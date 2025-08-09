@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 18:59:38 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/08 16:19:27 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/09 20:32:55 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,3 @@ int	main(int ac, char **av)
 	pthread_create(&data->supervisor, NULL, check_philo_dead, data);
 	free_all(data, 1);
 }
-
-/*
-	TO DO :
-			secure les inits ?
-*/

@@ -6,19 +6,11 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 16:41:21 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/03 06:18:59 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/09 20:33:30 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philo.h"
-
-void	print_data(t_data *data)
-{
-	printf("nbr philo = %zu\n", data->nbr_philo);
-	printf("ttodie = %zu\n", data->ttodie);
-	printf("ttoeat = %zu\n", data->ttoeat);
-	printf("ttosleep = %zu\n", data->ttosleep);
-}
 
 int	print_eating(t_philo *philo)
 {
