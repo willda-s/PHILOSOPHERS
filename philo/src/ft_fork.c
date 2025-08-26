@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 16:35:33 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/09 20:42:33 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/26 18:22:47 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ static void	take_right_fork(t_philo *philo)
 	}
 }
 
-int	philo_take_forks(t_philo *philo)
+int		philo_take_forks(t_philo *philo)
 {
 	if (philo->data->nbr_philo == 1)
 		return (0);

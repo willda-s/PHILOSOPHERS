@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:40:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/09 20:50:47 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/26 18:25:09 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	synchronize_start(t_data *data)
 	while (!data->start)
 	{
 		pthread_mutex_unlock(&data->start_mutex);
-		ft_usleep(50);
+		usleep(100);
 		pthread_mutex_lock(&data->start_mutex);
 	}
 	pthread_mutex_unlock(&data->start_mutex);
@@ -55,6 +55,9 @@ void	*routine(void *arg)
 
 	philo = (t_philo *)arg;
 	synchronize_start(philo->data);
+	print_thinking(philo);
+	if (philo->id % 2 == 1)
+		ft_usleep(philo->data->ttoeat - 10);
 	pthread_mutex_lock(&philo->data->death_mutex);
 	philo->last_meal_time = get_time();
 	pthread_mutex_unlock(&philo->data->death_mutex);

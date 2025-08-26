@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 19:44:02 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/09 20:53:29 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/08/25 21:07:25 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	*check_philo_dead(void *arg)
 				return (NULL);
 			i++;
 		}
-		ft_usleep(100);
+		usleep(100);
 	}
 	return (NULL);
 }
