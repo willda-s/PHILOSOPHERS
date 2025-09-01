@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 17:44:42 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/08 18:14:31 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/09/01 21:45:57 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ void	init_philo(t_data *data)
 		data->philo[i].right_fork = &data->fork[(i + 1) % data->nbr_philo];
 		data->philo[i].last_meal_time = get_time();
 		data->philo[i].i_meal = 0;
-		data->philo[i].philo_dead = false;
 		data->philo[i].data = data;
 		data->philo[i].l_fork = false;
 		data->philo[i].r_fork = false;

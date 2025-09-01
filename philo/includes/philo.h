@@ -6,20 +6,20 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/03 06:23:06 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/09 20:33:40 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/09/01 23:56:17 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_H
 # define PHILO_H
 
+# include <limits.h>
 # include <pthread.h>
 # include <stdbool.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <sys/time.h>
 # include <unistd.h>
-# include <limits.h>
 
 typedef struct s_data	t_data;
 
@@ -30,7 +30,6 @@ typedef struct s_philo
 	size_t				i_meal;
 	pthread_mutex_t		*left_fork;
 	pthread_mutex_t		*right_fork;
-	bool				philo_dead;
 	bool				l_fork;
 	bool				r_fork;
 	pthread_t			thread;
@@ -70,7 +69,11 @@ void					join_philo(t_data *data);
 
 long long				get_time(void);
 
+void					synchronize_start(t_data *data);
+
 void					ft_usleep(long long time_in_ms);
+
+int						ft_usleep_check_sim(long long time_in_ms, t_data *data);
 
 void					*routine(void *arg);
 
@@ -80,9 +83,7 @@ void					destroy_fork(t_data *data);
 
 int						philo_take_forks(t_philo *philo);
 
-void					set_bool_false(t_philo *philo);
-
-void					philo_eat(t_philo *philo, pthread_mutex_t *first,
+int						philo_eat(t_philo *philo, pthread_mutex_t *first,
 							pthread_mutex_t *second);
 
 int						print_eating(t_philo *philo);

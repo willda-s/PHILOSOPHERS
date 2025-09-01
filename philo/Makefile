@@ -68,8 +68,6 @@ banner:
 
 .PHONY: all clean fclean re banner
 
-.SILENT:
-
 BLUE = \033[34m
 GREEN = \033[32m
 RED = \033[31m

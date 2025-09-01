@@ -6,7 +6,7 @@
 /*   By: willda-s <willda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/05 14:51:29 by willda-s          #+#    #+#             */
-/*   Updated: 2025/08/08 16:03:09 by willda-s         ###   ########.fr       */
+/*   Updated: 2025/09/01 18:45:27 by willda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,25 +27,17 @@ static void	check_overflow(const char *str, unsigned int nb, int i,
 unsigned int	ft_atoui(const char *str, t_data *data)
 {
 	int				i;
-	unsigned int	res;
 	unsigned int	nb;
 
 	i = 0;
 	nb = 0;
-	res = 1;
 	while ((str[i] >= 9 && str[i] <= 13) || str[i] == 32)
 		i++;
-	if (str[i] == '+' || str[i] == '-')
-	{
-		if (str[i] == '-')
-			res *= (-1);
-		i++;
-	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		check_overflow(str, nb, i, data);
 		nb = nb * 10 + (str[i] - 48);
 		i++;
 	}
-	return (nb * res);
+	return (nb);
 }
