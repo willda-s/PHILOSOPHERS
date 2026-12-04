@@ -29,7 +29,7 @@ cd philo
 make
 ```
 
-Built and tested with clang (`cc` on 42 machines). GCC 14 and newer reject a
+Built and tested with clang. GCC 14 and newer reject a
 warning that clang accepts: use `make CC=clang` there.
 
 ### Run
